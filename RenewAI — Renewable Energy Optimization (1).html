@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RenewAI Pro — Renewable Energy Optimization &amp; Grid Dispatch</title>
+  <meta name="description" content="AI-driven renewable energy dispatch, probabilistic forecasting, battery degradation tracking, wholesale economic arbitrage, RL control, and Virtual Power Plant (VPP) coordination platform.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="sidebar" aria-label="Sidebar Navigation"></aside>
+
+    <!-- MAIN APPLICATION WRAPPER -->
+    <div id="main-wrapper">
+      <!-- TOP APPLICATION HEADER -->
+      <header id="top-header">
+        <div class="header-left">
+          <div class="page-title-badge">
+            <span id="header-active-page-title">Executive Home</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="select-wrapper">
+            <label for="header-day-select">Benchmark Day:</label>
+            <select id="header-day-select" aria-label="Select Forecast Day" onchange="RenewAI.App.setDay(this.value)">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+
+          <button class="btn-theme-toggle" onclick="RenewAI.App.toggleTheme()" aria-label="Toggle Theme" title="Toggle Theme (Dark / Light)">
+            <span>🌓 Theme</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW CONTENT CONTAINER -->
+      <main id="content-area" role="main"></main>
+    </div>
+
+    <!-- TOAST NOTIFICATION POPUP -->
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT MODULES -->
+  <script src="js/data/dataset.js"></script>
+  <script src="js/data/provenance.js"></script>
+  <script src="js/models/physics.js"></script>
+  <script src="js/models/battery-degradation.js"></script>
+  <script src="js/models/arbitrage-engine.js"></script>
+  <script src="js/models/probabilistic-weather.js"></script>
+  <script src="js/models/rl-control.js"></script>
+  <script src="js/models/vpp-fleet.js"></script>
+  <script src="js/models/ml-models.js"></script>
+  <script src="js/models/optimizer.js"></script>
+  <script src="js/services/backend.js"></script>
+  <script src="js/services/personas.js"></script>
+  <script src="js/testing/test-suite.js"></script>
+  <script src="js/components/charts.js"></script>
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/sidebar.js"></script>
+  <script src="js/views/homeView.js"></script>
+  <script src="js/views/commandCenter.js"></script>
+  <script src="js/views/forecasting.js"></script>
+  <script src="js/views/mlStudio.js"></script>
+  <script src="js/views/optimizerView.js"></script>
+  <script src="js/views/batteryView.js"></script>
+  <script src="js/views/arbitrageView.js"></script>
+  <script src="js/views/vppView.js"></script>
+  <script src="js/views/rlView.js"></script>
+  <script src="js/views/resilienceLab.js"></script>
+  <script src="js/views/alertsView.js"></script>
+  <script src="js/views/stakeholders.js"></script>
+  <script src="js/views/provenanceView.js"></script>
+  <script src="js/views/backendView.js"></script>
+  <script src="js/views/testerView.js"></script>
+  <script src="js/views/settingsView.js"></script>
+  <script src="js/views/faultInjection.js"></script>
+  <script src="js/views/carbonLedger.js"></script>
+  <script src="js/views/gridTopologyMap.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

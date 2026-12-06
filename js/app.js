@@ -201,11 +201,15 @@ window.RenewAI = window.RenewAI || {};
     const userSlot = document.getElementById('header-user-slot');
     if (userSlot) {
       if (state.user && state.user.loggedIn) {
+        // Username/role come from a free-text login field and localStorage: escape before inserting as HTML
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        const uname = esc(state.user.username);
+        const urole = esc(state.user.role);
         userSlot.innerHTML = `
-          <div class="user-profile-badge" onclick="RenewAI.App.showLogin()" title="Logged in as ${state.user.username} (${state.user.role.toUpperCase()}). Click to switch role.">
-            <span class="user-role-dot role-${state.user.role}"></span>
-            <span class="user-name">${state.user.username}</span>
-            <span class="user-role-tag">${state.user.role.toUpperCase()}</span>
+          <div class="user-profile-badge" onclick="RenewAI.App.showLogin()" title="Logged in as ${uname} (${urole.toUpperCase()}). Click to switch role.">
+            <span class="user-role-dot role-${urole}"></span>
+            <span class="user-name">${uname}</span>
+            <span class="user-role-tag">${urole.toUpperCase()}</span>
           </div>
           <button class="btn-logout" onclick="RenewAI.App.logout()" title="Sign Out">Sign Out</button>
         `;
@@ -411,11 +415,15 @@ window.RenewAI = window.RenewAI || {};
     if (modalContainer) modalContainer.innerHTML = '';
   };
 
+  // Strip HTML-significant characters: the username is free text and is rendered via innerHTML in several views
+  const cleanText = (s) => String(s == null ? '' : s).replace(/[<>"'&`]/g, '').slice(0, 64);
+  const ROLES = ['viewer', 'operator', 'admin'];
+
   exports.login = function(username, role) {
     state.user = {
       loggedIn: true,
-      username: username || 'Administrator',
-      role: role || 'admin'
+      username: cleanText(username) || 'Administrator',
+      role: ROLES.includes(role) ? role : 'admin'
     };
     try {
       localStorage.setItem('renewai_user', JSON.stringify(state.user));
@@ -469,7 +477,12 @@ window.RenewAI = window.RenewAI || {};
     try {
       const savedUser = localStorage.getItem('renewai_user');
       if (savedUser) {
-        state.user = JSON.parse(savedUser);
+        const u = JSON.parse(savedUser);
+        state.user = {
+          loggedIn: !!(u && u.loggedIn),
+          username: cleanText(u && u.username) || 'guest',
+          role: ROLES.includes(u && u.role) ? u.role : 'viewer'
+        };
       }
     } catch(e) {}
 

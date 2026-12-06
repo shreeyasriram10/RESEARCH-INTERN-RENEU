@@ -108,4 +108,4 @@ Built by [Shreeya S](https://github.com/shreeyasriram10).
 
 ## License
 
-License: not yet specified.
+License: [MIT](LICENSE).
